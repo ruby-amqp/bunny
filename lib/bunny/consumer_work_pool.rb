@@ -26,6 +26,7 @@ module Bunny
       @queue = ::Queue.new
       @paused = false
       @running = false
+      @generation = 0
     end
 
 
@@ -35,9 +36,10 @@ module Bunny
 
     def start
       @threads = []
+      generation = @generation
 
       @size.times do
-        t = Thread.new(&method(:run_loop))
+        t = Thread.new { run_loop(generation) }
         t.abort_on_exception = true if abort_on_exception
         @threads << t
       end
@@ -92,16 +94,21 @@ module Bunny
 
     def kill
       @running = false
+      @generation += 1
 
-      (@threads || []).each { |t| t.kill }
+      # The calling thread can be one of ours, e.g. a consumer performing connection
+      # recovery after a failed write. Killing it would abort the recovery, so it
+      # leaves the pool when it returns to the run loop instead.
+      (@threads || []).each { |t| t.kill unless t == Thread.current }
     end
 
     protected
 
-    def run_loop
+    def run_loop(generation)
       catch(:terminate) do
         loop do
           Thread.stop if @paused
+          break if generation != @generation
           callable = @queue.pop
 
           begin
