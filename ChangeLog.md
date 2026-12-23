@@ -1,6 +1,9 @@
 ## Changes between Bunny 3.6.0 and 3.7.0 (in development)
 
-No changes yet.
+### `Channel#delayed_queue` and `Channel#jms_queue` No Longer Modify the `:arguments` Hash Passed to Them
+
+Previously the queue type-specific arguments were added to the caller's hash,
+and a frozen hash caused a `FrozenError`.
 
 
 ## Changes between Bunny 3.5.0 and 3.6.0 (Nov 9, 2026)
