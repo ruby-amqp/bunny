@@ -736,8 +736,9 @@ module Bunny
       when AMQ::Protocol::Connection::Close then
         if recover_from_connection_close?
           @logger.warn "Recovering from connection.close (#{method.reply_text})"
-          clean_up_on_shutdown
-          handle_network_failure(instantiate_connection_level_exception(method))
+          exception = instantiate_connection_level_exception(method)
+          clean_up_on_shutdown(recovering: threaded? && recoverable_network_failure?(exception))
+          handle_network_failure(exception)
         else
           clean_up_and_fail_on_connection_close!(method)
         end
@@ -1304,9 +1305,13 @@ module Bunny
       end
     end
 
-    def clean_up_on_shutdown
+    # @param [Boolean] recovering whether connection recovery follows the clean up
+    def clean_up_on_shutdown(recovering: false)
       begin
-        shut_down_all_consumer_work_pools!
+        # Recovery shuts down the consumer work pools itself. A consumer thread whose write
+        # has failed can already be running recovery, and killing it here leaves
+        # the connection unrecovered.
+        shut_down_all_consumer_work_pools! unless recovering
         maybe_shutdown_reader_loop
         maybe_shutdown_heartbeat_sender
       rescue ShutdownSignal => _sse
