@@ -595,7 +595,7 @@ module Bunny
       raise ArgumentError, "delayed queue name must not be nil" if name.nil?
       raise ArgumentError, "delayed queue name must not be empty" if name.empty?
 
-      args = opts[:arguments] || {}
+      args = (opts[:arguments] || {}).dup
       args[Bunny::Queue::XArgs::DELAYED_RETRY_TYPE] = opts[:delayed_retry_type] if opts[:delayed_retry_type]
       args[Bunny::Queue::XArgs::DELAYED_RETRY_MIN]  = opts[:delayed_retry_min]  if opts[:delayed_retry_min]
       args[Bunny::Queue::XArgs::DELAYED_RETRY_MAX]  = opts[:delayed_retry_max]  if opts[:delayed_retry_max]
@@ -626,7 +626,7 @@ module Bunny
       raise ArgumentError, "JMS queue name must not be nil" if name.nil?
       raise ArgumentError, "JMS queue name must not be empty" if name.empty?
 
-      args = opts[:arguments] || {}
+      args = (opts[:arguments] || {}).dup
       args[Bunny::Queue::XArgs::SELECTOR_FIELDS]          = opts[:selector_fields]          if opts[:selector_fields]
       args[Bunny::Queue::XArgs::SELECTOR_FIELD_MAX_BYTES] = opts[:selector_field_max_bytes] if opts[:selector_field_max_bytes]
 
