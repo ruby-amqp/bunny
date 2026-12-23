@@ -1,5 +1,10 @@
 ## Changes between Bunny 3.6.0 and 3.7.0 (in development)
 
+### `Bunny::Queue::XArgs::MAX_LENGTH` Is Now a String
+
+A trailing comma made it an array of `"x-max-length"` and `"x-queue-type"`, so
+queues declared with it as an argument key got no length limit.
+
 ### `Channel#delayed_queue` and `Channel#jms_queue` No Longer Modify the `:arguments` Hash Passed to Them
 
 Previously the queue type-specific arguments were added to the caller's hash,

@@ -222,11 +222,11 @@ describe Bunny::Queue do
       ch   = connection.create_channel
 
       args = {
-        Bunny::Queue::XArgs::MAX_LENGTH => 1000,
+        "x-max-length-bytes" => 1_000_000,
         Bunny::Queue::XArgs::QUEUE_TYPE => Bunny::Queue::Types::STREAM
       }
       q = ch.stream("bunny.tests.queues.sq.1", durable: false, exclusive: true, arguments: {
-        Bunny::Queue::XArgs::MAX_LENGTH => 1000
+        "x-max-length-bytes" => 1_000_000
       })
       expect(q).not_to be_auto_delete
       expect(q).not_to be_exclusive

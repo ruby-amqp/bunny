@@ -28,7 +28,7 @@ module Bunny
     end
 
     module XArgs
-      MAX_LENGTH = "x-max-length",
+      MAX_LENGTH = "x-max-length"
       QUEUE_TYPE = "x-queue-type"
 
       DELAYED_RETRY_TYPE = "x-delayed-retry-type"
