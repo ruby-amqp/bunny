@@ -1,6 +1,9 @@
 ## Changes between Bunny 3.6.0 and 3.7.0 (in development)
 
-No changes yet.
+### `Bunny::Queue::XArgs::MAX_LENGTH` Is Now a String
+
+A trailing comma made it an array of `"x-max-length"` and `"x-queue-type"`, so
+queues declared with it as an argument key got no length limit.
 
 
 ## Changes between Bunny 3.5.0 and 3.6.0 (Nov 9, 2026)
