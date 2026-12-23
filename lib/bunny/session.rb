@@ -1308,9 +1308,9 @@ module Bunny
     # @param [Boolean] recovering whether connection recovery follows the clean up
     def clean_up_on_shutdown(recovering: false)
       begin
-        # Recovery shuts the consumer work pools down itself. Doing it here as well could
-        # kill a consumer thread that is already performing recovery, e.g. after its
-        # acknowledgement failed to be written, leaving nothing to recover the connection.
+        # Recovery shuts down the consumer work pools itself. A consumer thread whose write
+        # has failed can already be running recovery, and killing it here leaves
+        # the connection unrecovered.
         shut_down_all_consumer_work_pools! unless recovering
         maybe_shutdown_reader_loop
         maybe_shutdown_heartbeat_sender
