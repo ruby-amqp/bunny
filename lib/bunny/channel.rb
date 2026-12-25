@@ -787,6 +787,7 @@ module Bunny
                1
              end
 
+      opts = opts.dup
       opts[:delivery_mode] ||= mode
       opts[:content_type]  ||= DEFAULT_CONTENT_TYPE
       opts[:priority]      ||= 0
