@@ -10,6 +10,12 @@ queues declared with it as an argument key got no length limit.
 Previously the queue type-specific arguments were added to the caller's hash,
 and a frozen hash caused a `FrozenError`.
 
+### `Exchange#publish` and `Channel#basic_publish` No Longer Modify the Options Hash Passed to Them
+
+Previously `:delivery_mode`, `:content_type` and `:priority` were added to the caller's hash.
+When the hash was reused with a different `:persistent` value, the delivery mode of the first
+message was used, and a frozen hash caused a `FrozenError`.
+
 
 ## Changes between Bunny 3.5.0 and 3.6.0 (Nov 9, 2026)
 
